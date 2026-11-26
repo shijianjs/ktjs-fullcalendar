@@ -610,10 +610,11 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `monarchThemePlugin` / `breezyThemePlugin` / `formaThemePlugin` / `pulseThemePlugin`。
 - **三份样式表要在 `index.html` 里链、在页面里 `addLinkedSheet` 再挂一遍**：`skeleton.css`、
   `themes/classic/palette.css`、`themes/classic/theme.css`。库本身不改 shadow 树的样式，
-  document 上的 `<link>` 进不了本页 shadow root。
-- **`palette.css` 的 token 定义在 `:root`**，shadow 树里 `:root` 永不匹配，所以 `var(--fc-classic-*)`
-  全失效。`DemoPage.addLinkedSheet` 把每份被复制规则里的 `:root` 改写成 `:host`（`hostScoped`），
-  token 因此随继承进入子树；这也适用于其它把 token 写在 `:root` 的库。
+  document 上的 `<link>` 进不了本页 shadow root；`addLinkedSheet` 只是把同一个绝对 href 再 `<link>`
+  一次，`url()` 与 `@import` 交给浏览器按那个 URL 解析。
+- **`palette.css` 的 token 定义在 `:root`，不用改写**：自定义属性从 document root 继承进 shadow 树，
+  `var(--fc-classic-*)` 在子树里照样解析。把它改写成 `:host` 是"表只活在 shadow 里、document 没有"
+  时才需要的兜底；本 demo 的 document 层本来就链了。
 - **容器要等布局**：`createOnceMounted()` 等到 `clientWidth >= 200` 才 `createCalendar`，
   否则引擎按 0 宽算列宽。视图与语言由 `setOption` / `changeView` 驱动，不重建日历——
   重建会丢掉滚动位置，语言切换只需要重写事件标题（`getEventById(...)?.setProp("title", ...)`）。
