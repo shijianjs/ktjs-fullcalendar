@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
@@ -42,7 +42,7 @@ internal class OverviewPage : DemoPage() {
         texts.bind(events.heading, { it.eventsHeading })
         events.body.append(
             texts.bind(paragraph(), { it.eventsBody }),
-            row(codeText("calendarOptions { plugins = arrayOf(dayGridPlugin, interactionPlugin); initialView = \"dayGridMonth\" }")),
+            Row.NAME { add(codeText("calendarOptions { plugins = arrayOf(dayGridPlugin, interactionPlugin); initialView = \"dayGridMonth\" }")) },
         )
 
         val next = SectionBlock.NAME { show() }
