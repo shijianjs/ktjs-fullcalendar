@@ -5,6 +5,9 @@ import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.marker.dataActionAttr
+import io.github.shijianjs.ktjs.demo.marker.dataStatusAttr
+import io.github.shijianjs.ktjs.demo.marker.dataViewAttr
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
 import io.github.shijianjs.ktjs.dom.i18n.Lang
@@ -29,6 +32,7 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataCalendarAttr
 
 /**
  * The calendar page: a toolbar, the live calendar, and a readout of the view it is showing.
@@ -44,14 +48,14 @@ internal class CalendarPage : DemoPage() {
     /** The strings the readout and the sample events use; kept in step with the switch. */
     private var calendar: Calendar? = null
 
-    private val host: HTMLElement = HtmlTagName.div { dataset["calendar"] = "" }
+    private val host: HTMLElement = HtmlTagName.div { dataCalendarAttr.value = true }
 
     /** View type and title: one line under the toolbar, marked for the e2e suite. */
     private val status = Readout.NAME { show() }
 
     /** One button per action, each tagged so the end-to-end suite can address it by name. */
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { dataset["action"] = action.id }
+        VaadinTagName.button { dataActionAttr.value = action.id }
     }
 
     init {
@@ -69,7 +73,7 @@ internal class CalendarPage : DemoPage() {
         )
 
         body.append(section.root)
-        status.root.dataset["status"] = ""
+        status.root.dataStatusAttr.value = true
 
         buttons.forEachIndexed { index, button ->
             val action = ACTIONS[index]
@@ -142,7 +146,7 @@ internal class CalendarPage : DemoPage() {
     /** Re-reads the view the calendar is showing: its type and its own title. */
     fun refresh(calendar: Calendar) {
         status.set("${calendarTexts.current.view}: ${calendar.view.type} — ${calendar.view.title}")
-        status.root.dataset["view"] = calendar.view.type
+        status.root.dataViewAttr.value = calendar.view.type
     }
 
     /** Switches view and re-reads the status; the calendar keeps its own date. */
