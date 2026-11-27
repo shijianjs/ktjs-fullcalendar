@@ -20,8 +20,8 @@ import io.github.shijianjs.ktjs.fullcalendar.createCalendar
 import io.github.shijianjs.ktjs.fullcalendar.dayGridPlugin
 import io.github.shijianjs.ktjs.fullcalendar.interactionPlugin
 import io.github.shijianjs.ktjs.fullcalendar.listPlugin
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import kotlin.js.JsAny
 import kotlin.js.unsafeCast
 import web.animations.requestAnimationFrame
@@ -51,7 +51,7 @@ internal class CalendarPage : DemoPage() {
 
     /** One button per action, each tagged so the end-to-end suite can address it by name. */
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        createButton { setAttribute("data-action", action.id) }
+        VaadinTagName.button { setAttribute("data-action", action.id) }
     }
 
     init {
