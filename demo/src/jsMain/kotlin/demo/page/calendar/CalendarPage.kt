@@ -44,14 +44,14 @@ internal class CalendarPage : DemoPage() {
     /** The strings the readout and the sample events use; kept in step with the switch. */
     private var calendar: Calendar? = null
 
-    private val host: HTMLElement = HtmlTagName.div { setAttribute("data-calendar", "") }
+    private val host: HTMLElement = HtmlTagName.div { dataset["calendar"] = "" }
 
     /** View type and title: one line under the toolbar, marked for the e2e suite. */
     private val status = Readout.NAME { show() }
 
     /** One button per action, each tagged so the end-to-end suite can address it by name. */
     private val buttons: List<ButtonElement> = ACTIONS.map { action ->
-        VaadinTagName.button { setAttribute("data-action", action.id) }
+        VaadinTagName.button { dataset["action"] = action.id }
     }
 
     init {
@@ -69,7 +69,7 @@ internal class CalendarPage : DemoPage() {
         )
 
         body.append(section.root)
-        status.root.setAttribute("data-status", "")
+        status.root.dataset["status"] = ""
 
         buttons.forEachIndexed { index, button ->
             val action = ACTIONS[index]
@@ -142,7 +142,7 @@ internal class CalendarPage : DemoPage() {
     /** Re-reads the view the calendar is showing: its type and its own title. */
     fun refresh(calendar: Calendar) {
         status.set("${calendarTexts.current.view}: ${calendar.view.type} — ${calendar.view.title}")
-        status.root.setAttribute("data-view", calendar.view.type)
+        status.root.dataset["view"] = calendar.view.type
     }
 
     /** Switches view and re-reads the status; the calendar keeps its own date. */
