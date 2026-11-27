@@ -1,23 +1,22 @@
 package demo.page.calendar
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Grid
-import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.fullcalendar.classicThemePlugin
-import io.github.shijianjs.ktjs.fullcalendar.createCalendar
 import io.github.shijianjs.ktjs.fullcalendar.core.Calendar
 import io.github.shijianjs.ktjs.fullcalendar.core.DateInput
 import io.github.shijianjs.ktjs.fullcalendar.core.calendarOptions
 import io.github.shijianjs.ktjs.fullcalendar.core.eventInput
+import io.github.shijianjs.ktjs.fullcalendar.createCalendar
 import io.github.shijianjs.ktjs.fullcalendar.dayGridPlugin
 import io.github.shijianjs.ktjs.fullcalendar.interactionPlugin
 import io.github.shijianjs.ktjs.fullcalendar.listPlugin
@@ -42,14 +41,7 @@ import web.html.HtmlTagName
  */
 internal class CalendarPage : DemoPage() {
 
-    private val texts = Binder(calendarTexts)
-
-    /** The locale tag the engine is being given: `en` or `zh-cn`, set by the language switch. */
-    private var localeTag: String = "en"
-
     /** The strings the readout and the sample events use; kept in step with the switch. */
-    private var current: CalendarTexts = calendarEnglish
-
     private var calendar: Calendar? = null
 
     private val host: HTMLElement = HtmlTagName.div { setAttribute("data-calendar", "") }
@@ -68,8 +60,8 @@ internal class CalendarPage : DemoPage() {
         addLinkedSheet("themes/classic/theme.css")
 
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.calendarHeading })
-        texts.bind(section.hint, { it.hint })
+        calendarTexts.bind(section.heading) { textContent = it.calendarHeading }
+        calendarTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(
             Grid.NAME { show(150); add(*buttons.toTypedArray()) },
             status.root,
@@ -88,6 +80,23 @@ internal class CalendarPage : DemoPage() {
         }
 
         createOnceMounted()
+
+        calendarTexts {
+            setTitle(it.title)
+            setSummary(it.summary)
+            buttons.forEachIndexed { index, button ->
+                button.textContent = it.labels.getOrElse(index) { "" }
+            }
+            // The engine owns the event titles and the locale, so they are rewritten through its API
+            // rather than by rebuilding the calendar.
+            calendar?.let { created ->
+                EVENT_IDS.forEachIndexed { index, id ->
+                    created.getEventById(id)?.setProp("title", it.events[index].unsafeCast<JsAny>())
+                }
+                created.setOption("locale", it.locale.unsafeCast<JsAny>())
+                refresh(created)
+            }
+        }
     }
 
     /**
@@ -108,7 +117,7 @@ internal class CalendarPage : DemoPage() {
                 plugins = arrayOf(dayGridPlugin, interactionPlugin, listPlugin, classicThemePlugin)
                 initialView = "dayGridMonth"
                 initialDate = DateInput("2026-11-16")
-                locale = localeTag
+                locale = calendarTexts.current.locale
                 headerToolbar = null
                 height = 560.0.jsAny()
                 dayMaxEvents = true.jsAny()
@@ -120,7 +129,7 @@ internal class CalendarPage : DemoPage() {
             created.addEvent(
                 eventInput {
                     this.id = id
-                    title = current.events[index]
+                    title = calendarTexts.current.events[index]
                     start = DateInput(EVENT_DAYS[index])
                 },
                 null,
@@ -132,7 +141,7 @@ internal class CalendarPage : DemoPage() {
 
     /** Re-reads the view the calendar is showing: its type and its own title. */
     fun refresh(calendar: Calendar) {
-        status.set("${current.view}: ${calendar.view.type} — ${calendar.view.title}")
+        status.set("${calendarTexts.current.view}: ${calendar.view.type} — ${calendar.view.title}")
         status.root.setAttribute("data-view", calendar.view.type)
     }
 
@@ -142,26 +151,10 @@ internal class CalendarPage : DemoPage() {
         refresh(calendar)
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = calendarTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        buttons.forEachIndexed { index, button ->
-            button.textContent = current.labels.getOrElse(index) { "" }
-        }
-        val created = calendar ?: return
-        // The engine owns the event text, so it is rewritten through the API rather than rebuilt.
-        EVENT_IDS.forEachIndexed { index, id ->
-            created.getEventById(id)?.setProp("title", current.events[index].unsafeCast<JsAny>())
-        }
-        localeTag = if (lang == Langs.EN) "en" else "zh-cn"
-        created.setOption("locale", localeTag.unsafeCast<JsAny>())
-        refresh(created)
-    }
-
     companion object : CalendarPageDefaultReference() {
         private val calendarEnglish: CalendarTexts = CalendarTexts(
+            i18nLang = Langs.EN,
+            locale = "en",
             title = "Calendar",
             summary = "The real FullCalendar engine behind the wrapper: a month grid with three events, a " +
                 "week list, and navigation through `prev`, `next`, `today` and `changeView`.",
@@ -173,6 +166,8 @@ internal class CalendarPage : DemoPage() {
             events = listOf("Wrapper release", "Docs review", "Nightly retro"),
         )
         private val calendarChinese: CalendarTexts = CalendarTexts(
+            i18nLang = Langs.ZH_HANS,
+            locale = "zh-cn",
             title = "日历",
             summary = "封装背后的真实 FullCalendar 引擎：带三个事件的月网格、周列表，以及通过 `prev`、`next`、" +
                 "`today`、`changeView` 完成的导航。",
@@ -183,10 +178,7 @@ internal class CalendarPage : DemoPage() {
             view = "当前视图",
             events = listOf("封装发版", "文档评审", "夜间回顾"),
         )
-        private val calendarTexts: Translations<CalendarTexts> = texts(
-            Langs.EN to calendarEnglish,
-            Langs.ZH_HANS to calendarChinese,
-        )
+        private val calendarTexts: Translations<CalendarTexts> = Translations(calendarEnglish, calendarChinese)
         private val ACTIONS: List<Action> = listOf(
             Action("prev") { page, calendar -> calendar.prev(); page.refresh(calendar) },
             Action("next") { page, calendar -> calendar.next(); page.refresh(calendar) },
