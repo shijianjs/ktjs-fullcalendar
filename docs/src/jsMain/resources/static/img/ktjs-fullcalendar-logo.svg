@@ -1,0 +1,504 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg80" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-fullcalendar logo">
+  <title>ktjs-fullcalendar logo</title>
+  <defs
+     id="defs37">
+    <linearGradient
+       id="case"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00e8f5"
+         id="stop1" />
+      <stop
+         offset=".3"
+         stop-color="#008aff"
+         id="stop2" />
+      <stop
+         offset=".7"
+         stop-color="#003fea"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#0015b5"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="body"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         stop-color="#00d8ff"
+         id="stop5" />
+      <stop
+         offset=".4"
+         stop-color="#0065f4"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#0012c5"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       id="paper"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#b8cff1"
+         id="stop8" />
+      <stop
+         offset=".45"
+         stop-color="#eef6ff"
+         id="stop9" />
+      <stop
+         offset="1"
+         stop-color="#b0c6f0"
+         id="stop10" />
+    </linearGradient>
+    <linearGradient
+       id="grid"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#b1c7ef"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#dce7fb"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="tab"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#b8ffff"
+         id="stop13" />
+      <stop
+         offset=".45"
+         stop-color="#4ce5ff"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#0089f8"
+         id="stop15" />
+    </linearGradient>
+    <linearGradient
+       id="upperRibbon"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00f4ef"
+         id="stop16" />
+      <stop
+         offset=".45"
+         stop-color="#00a9ff"
+         id="stop17" />
+      <stop
+         offset="1"
+         stop-color="#0032e9"
+         id="stop18" />
+    </linearGradient>
+    <linearGradient
+       id="lowerRibbon"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#0035e8"
+         id="stop19" />
+      <stop
+         offset=".48"
+         stop-color="#00b7f5"
+         id="stop20" />
+      <stop
+         offset="1"
+         stop-color="#00f4f0"
+         id="stop21" />
+    </linearGradient>
+    <linearGradient
+       id="warmRibbon"
+       x1="0"
+       y1="1"
+       x2="1"
+       y2="0">
+      <stop
+         stop-color="#bd30ff"
+         id="stop22" />
+      <stop
+         offset=".3"
+         stop-color="#ed5ce9"
+         id="stop23" />
+      <stop
+         offset=".65"
+         stop-color="#ff8c9e"
+         id="stop24" />
+      <stop
+         offset="1"
+         stop-color="#ffdc00"
+         id="stop25" />
+    </linearGradient>
+    <linearGradient
+       id="check"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00e9ff"
+         id="stop26" />
+      <stop
+         offset="1"
+         stop-color="#0053e9"
+         id="stop27" />
+    </linearGradient>
+    <linearGradient
+       id="clockRim"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00eaff"
+         id="stop28" />
+      <stop
+         offset=".45"
+         stop-color="#0084ff"
+         id="stop29" />
+      <stop
+         offset="1"
+         stop-color="#3020f5"
+         id="stop30" />
+    </linearGradient>
+    <linearGradient
+       id="clockFace"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#fff"
+         id="stop31" />
+      <stop
+         offset=".55"
+         stop-color="#eef7ff"
+         id="stop32" />
+      <stop
+         offset="1"
+         stop-color="#c3d9ff"
+         id="stop33" />
+    </linearGradient>
+    <linearGradient
+       id="button"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#00f4ff"
+         id="stop34" />
+      <stop
+         offset="1"
+         stop-color="#0060f4"
+         id="stop35" />
+    </linearGradient>
+    <linearGradient
+       id="gold"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#fff33a"
+         id="stop36" />
+      <stop
+         offset="1"
+         stop-color="#ff9b00"
+         id="stop37" />
+    </linearGradient>
+    <path
+       id="grid-cell"
+       d="M0 12Q0 0 12 0H72Q84 0 84 12V72Q84 84 72 84H12Q0 84 0 72Z" />
+  </defs>
+  <g
+     id="calendar-body">
+    <path
+       d="M352 172H856C920 172 964 212 964 276V660C964 728 924 772 860 772H356C288 772 248 732 248 664V272C248 208 288 172 352 172Z"
+       fill="url(#body)"
+       stroke="#0060ff"
+       stroke-width="8"
+       id="path37" />
+    <path
+       d="M360 184H852C904 184 948 216 952 268 940 220 900 196 852 196H360C308 196 276 224 264 268 268 216 304 184 360 184Z"
+       fill="#5eeaff"
+       opacity=".65"
+       id="path38" />
+    <path
+       d="M256 328H952V660C952 720 916 760 856 760H360C296 760 260 724 260 664Z"
+       fill="url(#paper)"
+       stroke="#0059e9"
+       stroke-width="8"
+       id="path39" />
+    <path
+       d="M268 336H940V356H268Z"
+       fill="#fff"
+       opacity=".45"
+       id="path40" />
+  </g>
+  <g
+     id="calendar-grid"
+     fill="url(#grid)"
+     stroke="#a7c0e9"
+     stroke-width="3">
+    <use
+       href="#grid-cell"
+       x="464"
+       y="352"
+       id="use40" />
+    <use
+       href="#grid-cell"
+       x="584"
+       y="352"
+       id="use41" />
+    <use
+       href="#grid-cell"
+       x="704"
+       y="352"
+       id="use42" />
+    <use
+       href="#grid-cell"
+       x="820"
+       y="352"
+       id="use43" />
+    <use
+       href="#grid-cell"
+       x="464"
+       y="468"
+       id="use44" />
+    <use
+       href="#grid-cell"
+       x="584"
+       y="468"
+       id="use45" />
+    <use
+       href="#grid-cell"
+       x="704"
+       y="468"
+       id="use46" />
+    <use
+       href="#grid-cell"
+       x="820"
+       y="468"
+       id="use47" />
+    <use
+       href="#grid-cell"
+       x="464"
+       y="584"
+       id="use48" />
+    <use
+       href="#grid-cell"
+       x="584"
+       y="584"
+       id="use49" />
+    <use
+       href="#grid-cell"
+       x="704"
+       y="584"
+       id="use50" />
+    <use
+       href="#grid-cell"
+       x="820"
+       y="584"
+       id="use51" />
+  </g>
+  <g
+     id="calendar-markers">
+    <path
+       d="M548 152C548 124 564 108 588 108 612 108 628 124 628 152V220C628 244 612 260 588 260 564 260 548 244 548 220Z"
+       fill="#0038b8"
+       opacity=".55"
+       id="path51" />
+    <path
+       d="M548 144C548 120 564 104 588 104 612 104 628 120 628 144V212C628 236 612 252 588 252 564 252 548 236 548 212Z"
+       fill="url(#tab)"
+       stroke="#008dff"
+       stroke-width="6"
+       id="path52" />
+    <path
+       d="M556 144C556 124 568 112 588 112 604 112 616 124 616 140V204C616 224 604 236 588 236 568 236 556 224 556 204Z"
+       fill="none"
+       stroke="#b7ffff"
+       stroke-width="5"
+       id="path53" />
+    <path
+       d="M784 152C784 124 800 108 824 108 848 108 864 124 864 152V224C864 252 848 272 824 272 800 272 784 252 784 224Z"
+       fill="#0034b5"
+       id="path54" />
+    <path
+       d="M784 144C784 120 800 104 824 104 848 104 864 120 864 144V216C864 240 848 256 824 256 800 256 784 240 784 216Z"
+       fill="url(#tab)"
+       stroke="#008aff"
+       stroke-width="6"
+       id="path55" />
+    <path
+       d="M792 144C792 124 804 112 824 112 840 112 852 124 852 140V216C852 232 840 244 824 244 804 244 792 232 792 216Z"
+       fill="none"
+       stroke="#a2f6ff"
+       stroke-width="5"
+       id="path56" />
+    <path
+       d="M584 464H668Q684 464 684 480V548Q684 564 668 564H584Q568 564 568 548V480Q568 464 584 464Z"
+       fill="#0056d5"
+       id="path57" />
+    <path
+       d="M592 464H664Q676 464 676 476V544Q676 556 664 556H592Q580 556 580 544V476Q580 464 592 464Z"
+       fill="url(#check)"
+       stroke="#00baff"
+       stroke-width="4"
+       id="path58" />
+    <path
+       d="M596 516 612 532 652 492"
+       fill="none"
+       stroke="#fff"
+       stroke-width="14"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="path59" />
+  </g>
+  <g
+     id="left-ribbon">
+    <path
+       d="M 94.534653,810.25743 92,304 C 91.539394,212.00115 152,152 236,152 h 24 c 68,0 108,36 108,100 l -10.13861,586.73267 -173.9802,0.39604 z"
+       fill="url(#upperRibbon)"
+       stroke="#0060ff"
+       stroke-width="8"
+       id="path60" />
+    <path
+       d="M100 548V304C100 220 156 160 236 160H260C304 160 336 176 352 208 324 180 296 168 256 168H236C160 168 108 224 108 304V540Z"
+       fill="#b6ffff"
+       opacity=".85"
+       id="path61" />
+  </g>
+  <g
+     id="lower-ribbon">
+    <path
+       d="M 172,676 325.9802,520.31683 652,780 c 36,28 32,60 0,84 -16,12 -32,20 -56,20 H 444 c -40,0 -68,-12 -96,-36 z"
+       fill="url(#lowerRibbon)"
+       stroke="#0058ff"
+       stroke-width="8"
+       id="path62" />
+    <path
+       d="M184 680 360 564 644 788C664 804 672 820 664 836 668 816 652 804 636 792L360 576Z"
+       fill="#5ffaff"
+       opacity=".45"
+       id="path63" />
+  </g>
+  <g
+     id="diagonal-ribbon">
+    <path
+       d="M92 552 468 200C488 180 512 172 540 172H652C692 172 708 208 676 240L136 728C104 756 100 780 128 808L168 836C104 836 64 804 52 748 40 696 44 600 92 552Z"
+       fill="url(#warmRibbon)"
+       stroke="#ff8b00"
+       stroke-width="8"
+       id="path64" />
+    <path
+       d="M96 552 472 200C492 180 516 176 540 176H652C672 176 684 184 688 196 676 184 664 184 648 184H540C516 184 496 192 480 208L100 560C64 596 56 640 56 692 56 752 68 788 100 812 60 788 48 748 48 696 48 632 56 588 96 552Z"
+       fill="#fff"
+       opacity=".95"
+       id="path65" />
+    <path
+       d="M128 728 672 236C688 220 696 204 688 192 704 208 692 232 676 244L136 732C108 756 104 780 128 804 96 780 100 752 128 728Z"
+       fill="#ff4b8a"
+       opacity=".65"
+       id="path66" />
+  </g>
+  <g
+     id="clock-shadow">
+    <path
+       d="M688 768C732 844 808 876 880 864 944 856 988 808 996 748 992 832 924 880 848 876 776 876 716 836 688 768Z"
+       fill="#0015b9"
+       opacity=".35"
+       id="path67" />
+  </g>
+  <g
+     id="clock-case">
+    <path
+       d="M1004 692C1004 788 936 864 840 864 748 864 672 788 672 692 672 596 744 520 840 520 932 520 1004 596 1004 692Z"
+       fill="url(#clockRim)"
+       stroke="#0059ff"
+       stroke-width="8"
+       id="path68" />
+    <path
+       d="M684 688C684 600 752 528 840 528 920 528 984 588 996 664 976 592 916 540 840 540 760 540 696 604 684 688Z"
+       fill="#4ff8ff"
+       opacity=".8"
+       id="path69" />
+    <path
+       d="M980 692C980 772 916 836 840 836 760 836 696 772 696 692 696 612 760 548 840 548 916 548 980 612 980 692Z"
+       fill="url(#clockFace)"
+       stroke="#0055f1"
+       stroke-width="8"
+       id="path70" />
+    <path
+       d="M708 692C708 620 764 560 840 560 900 560 948 600 964 652 940 604 896 572 840 572 772 572 720 624 708 692Z"
+       fill="#fff"
+       opacity=".85"
+       id="path71" />
+  </g>
+  <g
+     id="clock-hour-marks"
+     fill="url(#button)"
+     stroke="#0061ff"
+     stroke-width="3">
+    <path
+       d="M832 580Q832 572 840 572 848 572 848 580V600Q848 608 840 608 832 608 832 600Z"
+       id="path72" />
+    <path
+       d="M932 684H948Q956 684 956 692 956 700 948 700H932Q924 700 924 692 924 684 932 684Z"
+       id="path73" />
+    <path
+       d="M832 780Q832 772 840 772 848 772 848 780V800Q848 808 840 808 832 808 832 800Z"
+       id="path74" />
+    <path
+       d="M732 684H752Q760 684 760 692 760 700 752 700H732Q724 700 724 692 724 684 732 684Z"
+       id="path75" />
+  </g>
+  <g
+     id="clock-hands">
+    <path
+       d="M832 688 908 620Q916 612 924 620 932 628 924 636L852 708Z"
+       fill="#0060e9"
+       id="path76" />
+    <path
+       d="M836 696 884 740Q892 748 900 740 904 732 896 724L852 680Z"
+       fill="#0060e9"
+       id="path77" />
+    <path
+       d="M860 692C860 708 848 720 832 720 816 720 804 708 804 692 804 676 816 664 832 664 848 664 860 676 860 692Z"
+       fill="#0076f6"
+       id="path78" />
+    <path
+       d="M856 692C856 704 844 716 832 716 820 716 808 704 808 692 808 680 820 668 832 668 844 668 856 680 856 692Z"
+       fill="url(#gold)"
+       stroke="#ffb000"
+       stroke-width="2"
+       id="path79" />
+    <path
+       d="M816 684C820 676 828 672 836 676 828 676 824 680 820 688Z"
+       fill="#fff88a"
+       opacity=".8"
+       id="path80" />
+  </g>
+</svg>
