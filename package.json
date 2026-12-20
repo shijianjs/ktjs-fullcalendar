@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@docusaurus/theme-mermaid": "3.10.2",
-    "fullcalendar": "7.1.5"
+    "fullcalendar": "7.2.0"
   }
 }
