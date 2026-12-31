@@ -1,6 +1,6 @@
 # ktjs-fullcalendar (module)
 
-Kotlin/JS wrapper for [`fullcalendar`](https://www.npmjs.com/package/fullcalendar) 7.1.5.
+Kotlin/JS wrapper for [`fullcalendar`](https://www.npmjs.com/package/fullcalendar) 7.2.0.
 
 One npm package, one Gradle module, one Kotlin package
 (`io.github.shijianjs.ktjs.fullcalendar`) with the `core` sub-package. Every upstream sub-path
@@ -11,7 +11,7 @@ One npm package, one Gradle module, one Kotlin package
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-fullcalendar:7.1.5-kt.1")
+    implementation("io.github.shijianjs:ktjs-fullcalendar:7.2.0-kt.1")
 }
 ```
 

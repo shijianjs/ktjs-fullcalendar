@@ -1,6 +1,6 @@
 # Technical decisions
 
-Decisions taken while wrapping `fullcalendar` 7.1.5. Each one is either forced by the upstream
+Decisions taken while wrapping `fullcalendar` 7.2.0. Each one is either forced by the upstream
 declarations or by a Kotlin/JS limitation; none of them is incidental.
 
 ## 1. Every entry point is bound through an external object
@@ -96,5 +96,5 @@ local build resolves. Adding `fullcalendar` therefore required `gradlew --stop` 
 ## 12. Localised documentation lives directly under `current/`
 
 Docusaurus resolves a translated doc by its **doc id**, so
-`i18n/zh-Hans/docusaurus-plugin-content-docs/current/guide/api-overview.md` is the only correct
-location for `guide/api-overview`. An extra `docs/` segment silently falls back to the English page.
+`i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
+location for `user-guide/api-overview`. An extra `docs/` segment silently falls back to the English page.

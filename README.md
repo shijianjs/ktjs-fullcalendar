@@ -6,7 +6,7 @@ Kotlin/JS bindings for FullCalendar 7 — calendar, views, events and plugins
 
 The wrapper covers the vanilla calendar of `fullcalendar` 7: `createCalendar`, typed `CalendarOptions`, events and event sources, view switching and navigation, plus every open-source view plugin (day grid, time grid, multi-month, list, interaction, all). Sub-path entry points and plugin values are bound through external objects, because Kotlin/JS would otherwise emit a default import for modules whose only export is the default one.
 
-- Upstream package: [`fullcalendar`](https://github.com/fullcalendar/fullcalendar) 7.1.5
+- Upstream package: [`fullcalendar`](https://github.com/fullcalendar/fullcalendar) 7.2.0
 - Docs: https://shijianjs.github.io/ktjs-fullcalendar/
 - Demo: https://shijianjs.github.io/ktjs-fullcalendar/demo/
 - API: https://shijianjs.github.io/ktjs-fullcalendar/api/
@@ -15,7 +15,7 @@ The wrapper covers the vanilla calendar of `fullcalendar` 7: `createCalendar`, t
 ## Usage
 
 ```kotlin
-implementation("io.github.shijianjs:ktjs-fullcalendar:7.1.5-kt.1")
+implementation("io.github.shijianjs:ktjs-fullcalendar:7.2.0-kt.1")
 ```
 
 ## Build

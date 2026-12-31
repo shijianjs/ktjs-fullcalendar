@@ -2,7 +2,7 @@
 
 ## ktjs-fullcalendar 上游 API 对齐
 
-把上游 `fullcalendar` 7.1.5-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
+把上游 `fullcalendar` 7.2.0-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
 测试与之一致。
 
 - 总计：26

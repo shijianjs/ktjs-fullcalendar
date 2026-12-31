@@ -2,7 +2,7 @@
 
 ## 来源与范围
 
-- 来源：`fullcalendar` 7.1.5（npm），源码克隆 `S:\workspace\github\fullcalendar\fullcalendar`
+- 来源：`fullcalendar` 7.2.0（npm），源码克隆 `S:\workspace\github\fullcalendar\fullcalendar`
 - 声明文件：`packages/vanilla/src/{Calendar.tsx,options.ts}`、`packages/preact/src/{api,interactions,calendar-utils}`，
   以及发布包里的 `index.d.ts`、`daygrid.d.ts`、`timegrid.d.ts`、`multimonth.d.ts`、`list.d.ts`、
   `interaction.d.ts`、`all.d.ts`

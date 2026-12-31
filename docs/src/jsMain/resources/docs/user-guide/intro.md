@@ -1,11 +1,12 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: Introduction
 ---
 
 # Introduction
 
-`ktjs-fullcalendar` is a Kotlin/JS wrapper for [`fullcalendar`](https://github.com/fullcalendar/fullcalendar) from [FullCalendar](https://github.com/fullcalendar/fullcalendar) 7.1.5: every type and member of
+`ktjs-fullcalendar` is a Kotlin/JS wrapper for [`fullcalendar`](https://github.com/fullcalendar/fullcalendar) from [FullCalendar](https://github.com/fullcalendar/fullcalendar) 7.2.0: every type and member of
 the upstream `.d.ts` files becomes an `external` declaration the compiler checks, with no
 `dynamic` fallback.
 
@@ -15,12 +16,12 @@ The wrapped surface is the vanilla calendar of the `fullcalendar` 7 package: `cr
 
 | Module | Gradle artifact | Upstream |
 | --- | --- | --- |
-| `ktjs-fullcalendar` | `io.github.shijianjs:ktjs-fullcalendar` | `fullcalendar` 7.1.5 (one npm package with sub-path entries) |
+| `ktjs-fullcalendar` | `io.github.shijianjs:ktjs-fullcalendar` | `fullcalendar` 7.2.0 (one npm package with sub-path entries) |
 
 Upstream is a monorepo of npm packages; only the published `fullcalendar` entry point is wrapped, and every sub-path (`fullcalendar/daygrid`, …) lands in the same Kotlin package as a `JsModule` object.
 ```mermaid
 flowchart TB
-  NPM["npm: fullcalendar 7.1.5"] --> CC["createCalendar(el, options)"]
+  NPM["npm: fullcalendar 7.2.0"] --> CC["createCalendar(el, options)"]
   CC --> CAL["Calendar<br/>next, prev, today, setOption, addEventSource"]
   NPM --> PL["sub-path plugins<br/>daygrid, list, interaction, timegrid, multimonth, adaptive"]
   PL --> MOD["JsModule objects<br/>same Kotlin package"]
@@ -38,10 +39,10 @@ event field is a typed member rather than a string key.
 ## License
 
 The wrapper itself is MIT. The upstream `fullcalendar` license differs from it — read the
-[license notes](guide/license.md) before shipping it commercially.
+[license notes](license.md) before shipping it commercially.
 
 ## Where to go next
 
-- [Getting started](guide/getting-started.md) — add the dependency, make the first call, run the build.
-- [API overview](guide/api-overview.md) — package layout, type mapping conventions, common patterns.
-- [Demo](guide/demo.md) — see it running in the browser.
+- [Getting started](getting-started.md) — add the dependency, make the first call.
+- [API overview](api-overview.md) — package layout, type mapping conventions, common patterns.
+- [Demo](demo.md) — see it running in the browser.

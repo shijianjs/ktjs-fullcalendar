@@ -15,9 +15,9 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("io.github.shijianjs:ktjs-fullcalendar:7.1.5-kt.1")
+            implementation("io.github.shijianjs:ktjs-fullcalendar:7.2.0-kt.1")
             // `kotlin-browser` 的 `web.*` 类型出现在公开 API 里，所以消费方要能编译到它们。
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
         }
     }
 }
@@ -81,11 +81,4 @@ fun mountCalendar(host: web.html.HTMLElement) {
 `Calendar` 是模块命名空间里的值而不是 `external` 构造器，所以实例通过
 `createCalendar(host, options)` 创建 —— wrapper 内部用一行 `new` shim 实现。
 
-## 构建与测试
-
-```bash
-./gradlew build                     # 编译、Detekt、浏览器测试
-./gradlew :ktjs-fullcalendar:jsBrowserTest     # 只跑 wrapper 的浏览器测试
-./gradlew :docs:docusaurusStart     # 文档开发服务器
-./gradlew pagesSite                 # 文档在 /，演示在 /demo/，Dokka 在 /api/
-```
+仓库的构建、测试与锁文件刷新见[开发快速开始](../development/quick-start.md)。
