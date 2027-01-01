@@ -10,13 +10,13 @@ title: Introduction
 the upstream `.d.ts` files becomes an `external` declaration the compiler checks, with no
 `dynamic` fallback.
 
-The wrapped surface is the vanilla calendar of the `fullcalendar` 7 package: `createCalendar()` around the `Calendar` class, the typed `CalendarOptions` builder, the `EventInput` / `EventApi` / `EventSourceApi` / `ViewApi` handles, the click and selection info objects, and the six view plugins shipped as `fullcalendar/daygrid`, `timegrid`, `multimonth`, `list`, `interaction` and `all`.
+The wrapped surface is the vanilla calendar of the `fullcalendar` 7 package: `createCalendar()` around the `Calendar` class, the typed `CalendarOptions` builder, the `EventInput` / `EventApi` / `EventSourceApi` / `ViewApi` handles, the click and selection info objects, the six view plugins shipped as `fullcalendar/daygrid`, `timegrid`, `multimonth`, `list`, `interaction` and `all`, the five theme plugins (`fullcalendar/themes/*`), `fullcalendar/locales-all`, the companion `@fullcalendar/rrule` and `@fullcalendar/web-component` packages.
 
 ## What is wrapped
 
 | Module | Gradle artifact | Upstream |
 | --- | --- | --- |
-| `ktjs-fullcalendar` | `io.github.shijianjs:ktjs-fullcalendar` | `fullcalendar` 7.2.0 (one npm package with sub-path entries) |
+| `ktjs-fullcalendar` | `io.github.shijianjs:ktjs-fullcalendar` | `fullcalendar` 7.2.0 (one npm package with sub-path entries), `@fullcalendar/rrule` 7.2.0, `@fullcalendar/web-component` 7.2.0 |
 
 Upstream is a monorepo of npm packages; only the published `fullcalendar` entry point is wrapped, and every sub-path (`fullcalendar/daygrid`, …) lands in the same Kotlin package as a `JsModule` object.
 ```mermaid

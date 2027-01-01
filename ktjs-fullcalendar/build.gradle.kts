@@ -50,6 +50,8 @@ kotlin {
     sourceSets {
         jsMain.dependencies {
             npm("fullcalendar", upstreamVersion)
+            npm("@fullcalendar/rrule", npmVersions.getValue("@fullcalendar/rrule"))
+            npm("@fullcalendar/web-component", npmVersions.getValue("@fullcalendar/web-component"))
 
             // The public surface exposes kotlin-browser types (`HTMLElement`, `TagName`), so this is
             // `api`: a consumer compiles against them through this module.

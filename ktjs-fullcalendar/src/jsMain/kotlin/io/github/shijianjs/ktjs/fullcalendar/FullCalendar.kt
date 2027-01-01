@@ -2,6 +2,7 @@ package io.github.shijianjs.ktjs.fullcalendar
 
 import io.github.shijianjs.ktjs.fullcalendar.core.Calendar
 import io.github.shijianjs.ktjs.fullcalendar.core.CalendarOptions
+import io.github.shijianjs.ktjs.fullcalendar.core.LocaleInput
 import kotlin.js.JsAny
 import kotlin.js.JsModule
 import kotlin.js.JsName
@@ -64,6 +65,30 @@ external object ListModule {
 /** `fullcalendar/interaction` — clicks, selection, drag and drop. */
 @JsModule("fullcalendar/interaction")
 external object InteractionModule {
+    /** The plugin value. */
+    @JsName("default")
+    val plugin: JsAny
+
+    /** The `Draggable` class value (`externalDraggable` in v6). */
+    @JsName("Draggable")
+    val draggableConstructor: JsAny
+
+    /** The `ThirdPartyDraggable` class value. */
+    @JsName("ThirdPartyDraggable")
+    val thirdPartyDraggableConstructor: JsAny
+}
+
+/** `fullcalendar/locales-all` — every bundled locale definition. */
+@JsModule("fullcalendar/locales-all")
+external object LocalesAllModule {
+    /** The locale array, upstream default export. */
+    @JsName("default")
+    val locales: Array<LocaleInput>
+}
+
+/** `@fullcalendar/rrule` — the RRULE recurring-event plugin. */
+@JsModule("@fullcalendar/rrule")
+external object RruleModule {
     /** The plugin value. */
     @JsName("default")
     val plugin: JsAny
@@ -138,6 +163,12 @@ val listPlugin: JsAny get() = ListModule.plugin
 
 /** The interaction plugin. */
 val interactionPlugin: JsAny get() = InteractionModule.plugin
+
+/** All bundled locale definitions, loadable through the `locales` option. */
+val allLocales: Array<LocaleInput> get() = LocalesAllModule.locales
+
+/** The RRULE plugin; pair it with the `rrule` / `exrule` / `exdate` event fields. */
+val rrulePlugin: JsAny get() = RruleModule.plugin
 
 /** All view plugins bundled together. */
 val allPlugins: JsAny get() = AllModule.plugin

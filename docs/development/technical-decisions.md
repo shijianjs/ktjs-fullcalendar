@@ -55,15 +55,22 @@ prefix; treating the value as a bare `"YYYY-MM-DD"` would be wrong.
 
 ## 7. Deliberately loose types
 
+The event, source, view and selection info objects are now modelled one by one (`EventChangeInfo`,
+`DatesSetInfo`, `EventDropInfo`, …). What stays loose is only where upstream itself is a union or an
+open record:
+
 | Member | Kotlin type | Reason |
 | --- | --- | --- |
-| `CalendarOptions.height`, `dayMaxEvents` | `JsAny` | upstream is `number \| "auto" \| "100%"` / `boolean \| number \| "auto"` |
-| `CalendarOptions.buttonText`, `events` | `JsAny` | a per-key record and“array \| function \| URL string \| single input” respectively |
-| `CalendarOptions.eventDidMount`, `eventAdd`, `eventRemove`, `eventChange`, `eventContent` | `(JsAny) -> Unit` | each callback receives a different upstream info shape; modelling them one by one is tracked in coverage.md |
-| `ToolbarInput.start` / `center` / `end` | `String?` | upstream is a comma-separated command string, not an enum |
-| `Calendar.select`, `changeView` range argument | `JsAny` | upstream accepts a span object *or* a start plus an end |
+| `CalendarOptions.height`, `contentHeight`, `dayMaxEvents`, `dayMaxEventRows` | `JsAny` | upstream is `number \| "auto" \| "100%"` / `boolean \| number \| "auto"` |
+| `CalendarOptions.now`, `nowIndicator`, `nowIndicatorSnap`, `navLinkDayClick`, `navLinkWeekClick` | `JsAny` | upstream accepts a date/value *or* a callback, or a view name *or* a click handler |
+| `CalendarOptions.buttonText`, `buttons`, `views`, `buttonDisplay` | `JsAny` | per-key records (`buttonsMap` / `buttonInput` build the custom-button record) |
+| `CalendarOptions.eventOverlap`, `selectOverlap` | `JsAny` | upstream is `boolean \| "background"`/allow predicate; kept as the raw union |
+| `CalendarOptions.eventDidMount`, `eventWillUnmount`, `eventContent` | `(JsAny) -> Unit` | the mount info / content generator payload is a structural Preact render type |
+| `ToolbarInput.start` / `center` / `end` / `left` / `right` | `String?` | upstream is a comma-separated command string, not an enum |
+| `Calendar.select`, `changeView` range argument | `DateSpanInput` / `DateRangeInput` / `JsAny?` | `select` has typed overloads; `changeView` accepts a range object *or* a date |
 
-Every row is a boundary of the upstream `any`/union, not a shortcut.
+Every row is a boundary of the upstream `any`/union, not a shortcut. `@fullcalendar/web-component`'s
+`options` property takes the same `CalendarOptions` record.
 
 ## 8. The first paint is asynchronous, so tests assert synchronously
 
@@ -76,13 +83,14 @@ The jsTest suite therefore asserts on the API (`view.type`, `view.title`, `getEv
 
 `fullcalendar/skeleton.css` ships CSS-module class names (`.fc-5r`, `.fc-h9`, …), so the historic
 `.fc` / `.fc-daygrid` selectors do not exist any more. The demo marks its calendar host with
-`data-role="calendar"`, and the e2e suite waits for and reads that host instead of guessing at
+`data-calendar`, and the e2e suite waits for and reads that host instead of guessing at
 generated class names.
 
 ## 10. Styles come from the npm package, not from a CDN
 
-The demo's `calendarStyles` Gradle task copies `skeleton.css` and `themes/classic/{theme,palette}.css`
-out of the npm workspace (`build/js/node_modules/fullcalendar`) into the demo resources, so the page
+The demo's `calendarStyles` Gradle task copies `skeleton.css`, every `themes/*/theme.css` and every
+palette sheet out of the npm workspace (`build/js/node_modules/fullcalendar`) into the demo
+resources, rewriting palette `:root` selectors to `.fc-palette-*` classes (see §14), so the page
 renders in the Playwright suite with no network dependency. It is ordered after `kotlinNpmInstall`,
 because the npm workspace is what provides those files.
 
@@ -98,3 +106,47 @@ local build resolves. Adding `fullcalendar` therefore required `gradlew --stop` 
 Docusaurus resolves a translated doc by its **doc id**, so
 `i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
 location for `user-guide/api-overview`. An extra `docs/` segment silently falls back to the English page.
+
+
+## 13. `@fullcalendar/web-component` carries its own copy of the core
+
+`@fullcalendar/web-component` bundles a *second* FullCalendar core and plugin set inside its own
+`chunks/`. A `FullCalendarElement` rejects plugin values imported from `fullcalendar/daygrid` with
+"plugin must be from the same instance of FullCalendar". The web-component wrapper therefore pairs
+the element with the plugin values exported by `@fullcalendar/web-component/<view>` and
+`@fullcalendar/web-component/themes/<name>` (declared in `WebComponentPlugins.kt`), not with the
+vanilla plugin accessors. `WebComponent.kt` also exposes `createWebComponentAllElement()` from
+`@fullcalendar/web-component/all`, which forces the view plugins on.
+
+The element must be connected to the DOM before `options` is assigned: upstream's
+`connectedCallback` resets options that were set while detached, so `createFullCalendarElement()`
+returns a detached element and the caller appends it first. `registerFullCalendarElement()` uses a
+dynamic `import('@fullcalendar/web-component/global')` because that module is side-effect-only;
+there is no named export to bind in a static `@JsModule`.
+
+## 14. All themes and palettes are copied; palettes are scoped to a class
+
+The demo recreates the official theme/colour picker. `calendarStyles` copies `skeleton.css`, all
+five `themes/*/theme.css` and every palette sheet into the demo resources. Palette files declare
+their custom properties on `:root`, which does not match inside the page's shadow tree and would
+make two palettes loaded together collide on the document root. The copy task therefore rewrites
+`:root` in each palette to `.fc-palette-<theme>-<palette>` (classic uses `.fc-palette-classic`).
+The calendar host carries that class in its `class` option, so one palette wins per calendar
+instance and every palette sheet can be re-hosted side by side.
+
+All theme plugins are exposed from the wrapper (`formaThemePlugin`, `monarchThemePlugin`,
+`breezyThemePlugin`, `pulseThemePlugin`, `classicThemePlugin`). Switching theme or palette destroys
+and recreates the calendar with the same view type and current date, because a theme plugin cannot
+be swapped by `setOption`; the event model (`demoEvents`) is the source of truth and is re-supplied
+through the `events` option. `eventChange` copies dragged/resized dates back into that model.
+
+## 15. The demo uses the official homepage/demos data
+
+`OfficialDemoData.kt` is a direct port of the generator the fullcalendar.io site ships: one filled
+current week (`BASE_WEEK` plus the clash pair for the Thursday overlap) and three rolling week
+templates (`WEEK_PATTERNS`) with the quiet-mode weekday filter (`QUIET_SKIP_WEEKDAYS`). Week offsets
+run from -6 to +10 around today; weekdays start on Sunday. Timed events use `YYYY-MM-DDTHH:mm:ss`
+strings and the calendar runs in `timeZone = "UTC"` like the official demo, so the grid looks the
+same in every local time zone. The month demo options follow the official month config: `dayGridMonth`
+/ `dayGridWeek` / `listWeek`, `weekNumbers`, `navLinks`, `eventMaxStack = 2`, `dayMaxEvents`, and the
+`Add Event` button goes through `buttonsMap("addEvent" to buttonInput { … })`.

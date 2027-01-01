@@ -608,16 +608,27 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `calendarOptions.plugins`，否则 JS 只发骨架类名、`themes/<name>/theme.css` 一条规则都匹配不上，
   画面无边框、无颜色、无事件胶囊，而且**不报错**。wrapper 暴露 `classicThemePlugin` /
   `monarchThemePlugin` / `breezyThemePlugin` / `formaThemePlugin` / `pulseThemePlugin`。
-- **三份样式表要在 `index.html` 里链、在页面里 `addLinkedSheet` 再挂一遍**：`skeleton.css`、
-  `themes/classic/palette.css`、`themes/classic/theme.css`。库本身不改 shadow 树的样式，
+- **五套主题和全部调色板样式表都要在 `index.html` 里链、在页面里 `addLinkedSheet` 再挂一遍**：
+  `skeleton.css`、`themes/*/theme.css`、`themes/*/palettes/*.css`（classic 是
+  `themes/classic/palette.css`）以及站点自己的 `calendar-demo.css`。库本身不改 shadow 树的样式，
   document 上的 `<link>` 进不了本页 shadow root；`addLinkedSheet` 只是把同一个绝对 href 再 `<link>`
   一次，`url()` 与 `@import` 交给浏览器按那个 URL 解析。
-- **`palette.css` 的 token 定义在 `:root`，不用改写**：自定义属性从 document root 继承进 shadow 树，
-  `var(--fc-classic-*)` 在子树里照样解析。把它改写成 `:host` 是"表只活在 shadow 里、document 没有"
-  时才需要的兜底；本 demo 的 document 层本来就链了。
+- **调色板 token 改写成 `.fc-palette-*` 类选择器**：官方调色板文件都把自定义属性写在 `:root`，
+  而 `:root` 在 shadow 树里匹配不到元素，多份调色板也会在 document root 上互相覆盖。
+  `demo/build.gradle.kts` 的 `calendarStyles` 任务在拷贝时把 `:root` 改写成
+  `.fc-palette-<theme>-<palette>`（classic 为 `.fc-palette-classic`），页面把这组类放进
+  `CalendarOptions.class`，于是每个日历实例只吃自己选中的那份调色板。
 - **容器要等布局**：`createOnceMounted()` 等到 `clientWidth >= 200` 才 `createCalendar`，
-  否则引擎按 0 宽算列宽。视图与语言由 `setOption` / `changeView` 驱动，不重建日历——
-  重建会丢掉滚动位置，语言切换只需要重写事件标题（`getEventById(...)?.setProp("title", ...)`）。
+  否则引擎按 0 宽算列宽。主题/调色板/语言切换都走 `rebuildCalendar()`：记住当前视图与日期，
+  `destroy()` 后用同一份事件模型重新 `createCalendar`（主题插件无法用 `setOption` 替换，
+  语言切换同时切换 `calendarTexts` 与 `allLocales` 的 locale）；拖拽/缩放通过 `eventChange`
+  回写事件模型，保证重建后位置不丢。
+- **事件数据是官方 fullcalendar.io 的 demo 数据**：`OfficialDemoData.kt` 直接移植官网页面的
+  周模板生成器（当前周 + `-6..+10` 周滚动模板 + quiet 过滤 + clash 事件），时区固定 `UTC`，
+  选项复刻官方月视图 demo（`dayGridMonth` / `dayGridWeek` / `listWeek`、`weekNumbers`、
+  `navLinks`、`eventMaxStack`、`dayMaxEvents`、自定义 `buttons` 的 Add Event）。改 demo 数据时
+  保持这份结构，不要退回手写三五个事件。
 
-页面用宿主属性 `data-calendar` / `data-status`（带 `data-view`、`data-type`）暴露运行期状态，
-e2e 因此不用猜内部类名（FullCalendar 7 的类名是哈希过的）。
+页面用宿主属性 `data-calendar` / `data-status`（带 `data-view`）暴露运行期状态，
+e2e 因此不用猜内部类名（FullCalendar 7 的类名是哈希过的）。主题/调色板控件带
+`data-action="theme:<id>"` / `data-action="palette:<id>"`。

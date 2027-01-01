@@ -1,7 +1,5 @@
 package demo.page.calendar
 
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.dom.element.unaryPlus
 import io.github.shijianjs.ktjs.dom.i18n.Lang
 import io.github.shijianjs.ktjs.dom.i18n.Localized
 
@@ -14,10 +12,10 @@ internal class CalendarTexts(
     val summary: String,
     val calendarHeading: String,
     val hint: String,
-    /** The toolbar labels, in the order of [ACTIONS]. */
-    val labels: List<String>,
     /** The readout's prefix: `Current view`. */
     val view: String,
-    /** The three sample events, in the order the page adds them. */
-    val events: List<String>,
+    val themeLabel: String,
+    val paletteLabel: String,
+    val addEventLabel: String,
+    val newEventTitle: String,
 ) : Localized

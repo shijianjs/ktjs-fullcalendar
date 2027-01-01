@@ -55,14 +55,34 @@ val brandAssets = tasks.register<Copy>("brandAssets") {
     }
 }
 
-// FullCalendar ships its styles as plain CSS inside the npm package: the skeleton (layout) and one
-// theme. They are copied out of the npm workspace so the demo renders without pulling anything from
-// a CDN at test time.
+// FullCalendar ships its styles as plain CSS inside the npm package: the skeleton (layout), one
+// theme per sub-directory and palette files per theme. They are copied out of the npm workspace so
+// the demo renders without pulling anything from a CDN at test time, and the official theme picker
+// can switch between all five themes locally.
+//
+// Palette files declare their tokens on `:root`. Shadow trees only inherit tokens from the document
+// root, and the demo re-hosts styles inside the page's shadow tree, so each palette's selector is
+// rewritten to a class the calendar root carries (`fc-palette-<theme>-<palette>`); that makes the
+// choice per-calendar instead of per-document and lets all palettes be loaded side by side.
 val calendarStyles = tasks.register<Copy>("calendarStyles") {
     from(rootProject.layout.projectDirectory.dir("build/js/node_modules/fullcalendar")) {
-        include("skeleton.css", "themes/classic/theme.css", "themes/classic/palette.css")
+        include("skeleton.css", "themes/*/theme.css", "themes/*/palettes/*.css", "themes/classic/palette.css")
     }
     into(layout.buildDirectory.dir("generated/calendar"))
+    doLast {
+        val themesDir = layout.buildDirectory.dir("generated/calendar/themes").get().asFile
+        themesDir.listFiles { dir -> dir.isDirectory }?.forEach { themeDir ->
+            val theme = themeDir.name
+            themeDir.resolve("palettes").listFiles { file -> file.isFile && file.extension == "css" }?.forEach { file ->
+                val scoped = ".fc-palette-$theme-${file.nameWithoutExtension}"
+                file.writeText(file.readText().replace(":root", scoped))
+            }
+            val classicPalette = themeDir.resolve("palette.css")
+            if (classicPalette.isFile) {
+                classicPalette.writeText(classicPalette.readText().replace(":root", ".fc-palette-classic"))
+            }
+        }
+    }
 }
 
 kotlin {
